@@ -1,0 +1,53 @@
+import streamlit as st
+from llm import generate_test_cases
+import tempfile #tempory file bana na ka liya 
+import os
+
+st.set_page_config(
+    page_title="AI Test Case Generator",
+    page_icon="🧪"
+)
+
+st.title("AI Test Case Generator")
+
+st.write(
+    "Generate software test cases automatically "
+    "using AI and your requirements document."
+)
+
+st.subheader("Upload Requirements")
+
+pdf_file = st.file_uploader(
+    "Upload Requirements PDF",
+    type=["pdf"]
+)
+
+
+excel_file = st.file_uploader(
+    "Upload Excel Template",
+    type=["xlsx"]
+)
+
+if pdf_file and excel_file:
+    if st.button("Generate Test Cases"):
+        with tempfile.NamedTemporaryFile(delete=False,suffix=".pdf") as temp_pdf:
+            temp_pdf.write(pdf_file.getvalue())
+            pdf_path=temp_pdf.name
+
+        with tempfile.NamedTemporaryFile(delete=False,suffix=".xlsx") as temp_excel:
+            temp_excel.write(excel_file.getvalue())
+            excel_path = temp_excel.name
+
+        output_path = "output/generated_test_cases.xlsx"
+
+        generate_test_cases(pdf_path,excel_path,output_path)
+
+        st.success("Test case generate succesfully")
+
+        with open(output_path, "rb") as file: #opens the generated Excel file in read-binary mode
+            st.download_button(
+                label="Download Generated Test Cases",
+                data=file,
+                file_name="generated_test_cases.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            )
