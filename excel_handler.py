@@ -10,6 +10,18 @@ def load_excel_template(file_path):
   for cell in sheet[1]:
     header.append(cell.value)
 
+  expected_headers = [
+        "Test Case ID",
+        "Title",
+        "Description",
+        "Preconditions",
+        "Test Steps",
+        "Expected Result",
+        "Priority"
+    ]
+  if header != expected_headers:
+        raise ValueError("Invalid Excel template! Please upload the correct template.")
+  
   return workbook ,sheet ,header
 
 

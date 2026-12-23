@@ -40,14 +40,19 @@ if pdf_file and excel_file:
 
         output_path = "output/generated_test_cases.xlsx"
 
-        generate_test_cases(pdf_path,excel_path,output_path)
+        try:
+            with st.spinner("AI is generating test cases..."):
+                generate_test_cases(pdf_path, excel_path, output_path)
 
-        st.success("Test case generate succesfully")
+            st.success("Test cases generated successfully!")
 
-        with open(output_path, "rb") as file: #opens the generated Excel file in read-binary mode
-            st.download_button(
-                label="Download Generated Test Cases",
-                data=file,
-                file_name="generated_test_cases.xlsx",
-                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            )
+            with open(output_path, "rb") as file:
+                st.download_button(
+                    label="Download Generated Test Cases",
+                    data=file,
+                    file_name="generated_test_cases.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                )
+
+        except Exception as e:
+            st.error(str(e))
