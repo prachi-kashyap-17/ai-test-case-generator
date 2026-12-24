@@ -28,6 +28,8 @@ def load_excel_template(file_path):
 
 def add_test_cases(sheet, test_cases):
 
+    sheet.delete_rows(2, sheet.max_row)
+
     for test_case in test_cases:
 
         row = [

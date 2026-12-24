@@ -59,7 +59,8 @@ Include positive and negative test scenarios.
 Rules:
 1. Generate test cases only from the provided requirements.
 2. Do not invent features, buttons, pages or functionalities.
-3. Cover every requirement with relevant test cases.
+3. Generate at least one test case for EVERY functional requirement,
+including logout and session-related requirements when specified.
 4. Include positive and negative scenarios wherever applicable.
 5. Include edge cases only when relevant to the specified functionality.
 6. Do not generate duplicate test cases.
@@ -68,8 +69,22 @@ Rules:
 9. Keep test steps clear and easy to execute manually.
 10. Every test case must have a clear expected result.
 11. Assign priority as High, Medium or Low.
-12. Generate a maximum of 12 test cases.
+12. Generate a maximum of 20 test cases.
+Prioritize complete requirement coverage, including UI and functional scenarios.
 13. Prioritize requirement coverage over unnecessary repetition.
+14. Generate UI test cases for UI elements explicitly mentioned in the requirements.
+15. Include test cases for visibility, input fields, buttons,
+    labels and user interactions wherever applicable.
+16. Do not invent UI elements or visual behaviour
+    that are not mentioned in the requirements.
+17. Include both positive and negative UI scenarios wherever applicable.
+18. Generate UI test cases only for elements explicitly
+    mentioned in the requirements.
+19. Never assume additional features such as logout,
+    navigation or dashboard actions unless specified.
+20. Ensure every requirement is covered by at least
+    one relevant test case.
+21. Do not skip any specified validation requirement.
 """
     )
 
@@ -77,7 +92,7 @@ Rules:
     structured_llm = llm.with_structured_output(
     TestCases,
     method="json_schema",
-    strict=True
+    strict=False
     )
 
     chain = prompt | structured_llm
@@ -85,6 +100,8 @@ Rules:
     response = chain.invoke({
         "text": text
     })
+
+    
 
     # 5. Open Excel template
     workbook, sheet, header = load_excel_template(excel_path)
